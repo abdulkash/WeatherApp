@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-controller">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Weather-->
+        <scene sceneID="home-scene">
+            <objects>
+                <viewController storyboardIdentifier="HomeViewController" id="home-vc" customClass="HomeViewController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="home-view">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="156" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="home-tableview">
+                                <rect key="frame" x="0.0" y="150" width="414" height="678"/>
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WeatherCardCell" rowHeight="156" id="weather-card-cell" customClass="WeatherCardCell" customModule="WeatherApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="414" height="156"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="weather-card-cell" id="cell-content-view">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="156"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="card-view">
+                                                    <rect key="frame" x="20" y="8" width="374" height="140"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="City Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="city-label">
+                                                            <rect key="frame" x="20" y="16" width="254" height="29"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25°" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="temp-label">
+                                                            <rect key="frame" x="20" y="41.5" width="70" height="57.5"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="thin" pointSize="48"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Clear sky" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="desc-label">
+                                                            <rect key="frame" x="20" y="105" width="254" height="19"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cloud.sun.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="weather-icon">
+                                                            <rect key="frame" x="274" y="30" width="81" height="80"/>
+                                                            <color key="tintColor" systemColor="systemBlueColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="80" id="icon-height"/>
+                                                                <constraint firstAttribute="width" constant="80" id="icon-width"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="loading-indicator">
+                                                            <rect key="frame" x="177" y="60" width="20" height="20"/>
+                                                        </activityIndicatorView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="140" id="card-height"/>
+                                                        <constraint firstItem="loading-indicator" firstAttribute="centerX" secondItem="card-view" secondAttribute="centerX" id="cell-loading-centerx"/>
+                                                        <constraint firstItem="loading-indicator" firstAttribute="centerY" secondItem="card-view" secondAttribute="centerY" id="cell-loading-centery"/>
+                                                        <constraint firstItem="city-label" firstAttribute="trailing" secondItem="desc-label" secondAttribute="trailing" id="city-desc-trailing"/>
+                                                        <constraint firstItem="city-label" firstAttribute="leading" secondItem="card-view" secondAttribute="leading" constant="20" id="city-leading"/>
+                                                        <constraint firstItem="city-label" firstAttribute="top" secondItem="card-view" secondAttribute="top" constant="16" id="city-top"/>
+                                                        <constraint firstItem="desc-label" firstAttribute="bottom" secondItem="card-view" secondAttribute="bottom" constant="-16" id="desc-bottom"/>
+                                                        <constraint firstItem="desc-label" firstAttribute="leading" secondItem="card-view" secondAttribute="leading" constant="20" id="desc-leading"/>
+                                                        <constraint firstItem="weather-icon" firstAttribute="centerY" secondItem="card-view" secondAttribute="centerY" id="icon-centery"/>
+                                                        <constraint firstItem="weather-icon" firstAttribute="leading" secondItem="city-label" secondAttribute="trailing" id="icon-city-leading"/>
+                                                        <constraint firstItem="weather-icon" firstAttribute="trailing" secondItem="card-view" secondAttribute="trailing" constant="-20" id="icon-trailing"/>
+                                                        <constraint firstItem="temp-label" firstAttribute="centerY" secondItem="card-view" secondAttribute="centerY" id="temp-centery"/>
+                                                        <constraint firstItem="temp-label" firstAttribute="leading" secondItem="card-view" secondAttribute="leading" constant="20" id="temp-leading"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="16"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.shadowOpacity">
+                                                            <real key="value" value="0.10000000000000001"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="size" keyPath="layer.shadowOffset">
+                                                            <size key="value" width="0.0" height="2"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.shadowRadius">
+                                                            <integer key="value" value="8"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="color" keyPath="layer.shadowColor">
+                                                            <color key="value" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="bottom" secondItem="card-view" secondAttribute="bottom" constant="8" id="card-bottom"/>
+                                                <constraint firstItem="card-view" firstAttribute="leading" secondItem="cell-content-view" secondAttribute="leading" constant="20" id="card-leading"/>
+                                                <constraint firstItem="card-view" firstAttribute="top" secondItem="cell-content-view" secondAttribute="top" constant="8" id="card-top"/>
+                                                <constraint firstAttribute="trailing" secondItem="card-view" secondAttribute="trailing" constant="20" id="card-trailing"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="cityLabel" destination="city-label" id="outlet-city-label"/>
+                                            <outlet property="descriptionLabel" destination="desc-label" id="outlet-desc-label"/>
+                                            <outlet property="loadingIndicator" destination="loading-indicator" id="outlet-loading"/>
+                                            <outlet property="temperatureLabel" destination="temp-label" id="outlet-temp-label"/>
+                                            <outlet property="weatherIconView" destination="weather-icon" id="outlet-weather-icon"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="main-loading">
+                                <rect key="frame" x="188.5" y="429.5" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="home-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="main-loading" firstAttribute="centerX" secondItem="home-view" secondAttribute="centerX" id="home-loading-centerx"/>
+                            <constraint firstItem="main-loading" firstAttribute="centerY" secondItem="home-view" secondAttribute="centerY" id="home-loading-centery"/>
+                            <constraint firstItem="home-tableview" firstAttribute="bottom" secondItem="home-safe-area" secondAttribute="bottom" id="table-bottom"/>
+                            <constraint firstItem="home-tableview" firstAttribute="leading" secondItem="home-safe-area" secondAttribute="leading" id="table-leading"/>
+                            <constraint firstItem="home-tableview" firstAttribute="top" secondItem="home-safe-area" secondAttribute="top" id="table-top"/>
+                            <constraint firstItem="home-tableview" firstAttribute="trailing" secondItem="home-safe-area" secondAttribute="trailing" id="table-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Weather" largeTitleDisplayMode="always" id="home-nav-item"/>
+                    <connections>
+                        <outlet property="loadingIndicator" destination="main-loading" id="outlet-main-loading"/>
+                        <outlet property="tableView" destination="home-tableview" id="outlet-tableview"/>
+                        <segue destination="detail-nav-controller" kind="presentation" identifier="showWeatherDetail" id="segue-to-detail"/>
+                        <segue destination="search-nav" kind="presentation" identifier="showCitySearch" id="segue-to-search"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="home-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1008" y="116"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="nav-controller" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nav-bar">
+                        <rect key="frame" x="0.0" y="96" width="414" height="106"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="home-vc" kind="relationship" relationship="rootViewController" id="root-vc-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="97" y="116"/>
+        </scene>
+        <!--City Search-->
+        <scene sceneID="search-scene">
+            <objects>
+                <viewController storyboardIdentifier="CitySearchViewController" id="search-vc" customClass="CitySearchViewController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="search-view">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="848"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="search-tableview">
+                                <rect key="frame" x="0.0" y="74" width="414" height="774"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="CitySearchCell" rowHeight="60" id="city-search-cell" customClass="CitySearchCell" customModule="WeatherApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="414" height="60"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="city-search-cell" id="search-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="60"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="location.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="location-icon">
+                                                    <rect key="frame" x="16" y="21" width="20" height="18.5"/>
+                                                    <color key="tintColor" systemColor="systemGrayColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="20" id="loc-icon-height"/>
+                                                        <constraint firstAttribute="width" constant="20" id="loc-icon-width"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="City Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="city-name-label">
+                                                    <rect key="frame" x="48" y="12" width="350" height="20.5"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Location details" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="location-label">
+                                                    <rect key="frame" x="48" y="36.5" width="350" height="16.5"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="city-name-label" firstAttribute="leading" secondItem="location-icon" secondAttribute="trailing" constant="12" id="city-name-leading"/>
+                                                <constraint firstItem="city-name-label" firstAttribute="top" secondItem="search-cell-content" secondAttribute="top" constant="12" id="city-name-top"/>
+                                                <constraint firstAttribute="trailing" secondItem="city-name-label" secondAttribute="trailing" constant="16" id="city-name-trailing"/>
+                                                <constraint firstItem="location-icon" firstAttribute="centerY" secondItem="search-cell-content" secondAttribute="centerY" id="loc-icon-centery"/>
+                                                <constraint firstItem="location-icon" firstAttribute="leading" secondItem="search-cell-content" secondAttribute="leading" constant="16" id="loc-icon-leading"/>
+                                                <constraint firstAttribute="bottom" secondItem="location-label" secondAttribute="bottom" constant="12" id="location-bottom"/>
+                                                <constraint firstItem="location-label" firstAttribute="leading" secondItem="city-name-label" secondAttribute="leading" id="location-leading"/>
+                                                <constraint firstItem="location-label" firstAttribute="top" secondItem="city-name-label" secondAttribute="bottom" constant="4" id="location-top"/>
+                                                <constraint firstItem="location-label" firstAttribute="trailing" secondItem="city-name-label" secondAttribute="trailing" id="location-trailing"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="cityNameLabel" destination="city-name-label" id="outlet-city-name"/>
+                                            <outlet property="locationLabel" destination="location-label" id="outlet-location"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search for a city to see weather" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="empty-label">
+                                <rect key="frame" x="40" y="414.5" width="334" height="19.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="search-loading">
+                                <rect key="frame" x="197" y="414" width="20" height="20"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="search-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="empty-label" firstAttribute="centerX" secondItem="search-view" secondAttribute="centerX" id="empty-centerx"/>
+                            <constraint firstItem="empty-label" firstAttribute="centerY" secondItem="search-view" secondAttribute="centerY" id="empty-centery"/>
+                            <constraint firstItem="empty-label" firstAttribute="leading" secondItem="search-safe-area" secondAttribute="leading" constant="40" id="empty-leading"/>
+                            <constraint firstItem="search-safe-area" firstAttribute="trailing" secondItem="empty-label" secondAttribute="trailing" constant="40" id="empty-trailing"/>
+                            <constraint firstItem="search-loading" firstAttribute="centerX" secondItem="search-view" secondAttribute="centerX" id="search-loading-centerx"/>
+                            <constraint firstItem="search-loading" firstAttribute="centerY" secondItem="search-view" secondAttribute="centerY" id="search-loading-centery"/>
+                            <constraint firstItem="search-tableview" firstAttribute="bottom" secondItem="search-safe-area" secondAttribute="bottom" id="search-table-bottom"/>
+                            <constraint firstItem="search-tableview" firstAttribute="leading" secondItem="search-safe-area" secondAttribute="leading" id="search-table-leading"/>
+                            <constraint firstItem="search-tableview" firstAttribute="top" secondItem="search-safe-area" secondAttribute="top" id="search-table-top"/>
+                            <constraint firstItem="search-tableview" firstAttribute="trailing" secondItem="search-safe-area" secondAttribute="trailing" id="search-table-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="City Search" id="search-nav-item">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="cancel-button">
+                            <connections>
+                                <action selector="dismissSearchWithSender:" destination="search-vc" id="cancel-action"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="emptyLabelCenterYConstraint" destination="empty-centery" id="outlet-empty-centery"/>
+                        <outlet property="emptyStateLabel" destination="empty-label" id="outlet-empty"/>
+                        <outlet property="loadingIndicator" destination="search-loading" id="outlet-search-loading"/>
+                        <outlet property="tableView" destination="search-tableview" id="outlet-search-table"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="search-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2719" y="-276"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="search-nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="search-nav" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="search-nav-bar">
+                        <rect key="frame" x="0.0" y="20" width="414" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="search-vc" kind="relationship" relationship="rootViewController" id="search-root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="search-nav-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1808" y="-276"/>
+        </scene>
+        <!--Weather Detail View Controller-->
+        <scene sceneID="detail-scene">
+            <objects>
+                <viewController storyboardIdentifier="WeatherDetailViewController" id="detail-vc" customClass="WeatherDetailViewController" customModule="WeatherApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="detail-view">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="848"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="detail-scrollview">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="848"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="content-stack">
+                                        <rect key="frame" x="20" y="0.0" width="374" height="743"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spacer-top">
+                                                <rect key="frame" x="0.0" y="0.0" width="374" height="20"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="20" id="spacer-height"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="City, Country" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="detail-city-label">
+                                                <rect key="frame" x="0.0" y="44" width="374" height="38.5"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="32"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cloud.sun.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="detail-weather-icon">
+                                                <rect key="frame" x="0.0" y="178.5" width="375" height="120"/>
+                                                <color key="tintColor" systemColor="systemBlueColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="120" id="detail-icon-height"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25°" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="detail-temp-label">
+                                                <rect key="frame" x="0.0" y="322.5" width="374" height="86"/>
+                                                <fontDescription key="fontDescription" type="system" weight="thin" pointSize="72"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Clear Sky" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="detail-desc-label">
+                                                <rect key="frame" x="0.0" y="432.5" width="374" height="24"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="20"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="divider">
+                                                <rect key="frame" x="0.0" y="480.5" width="374" height="1"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="divider-height"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Feels like: --°" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="feels-like-label">
+                                                <rect key="frame" x="0.0" y="505.5" width="374" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="High: --°" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="high-label">
+                                                <rect key="frame" x="0.0" y="550" width="374" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" tag="3" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Low: --°" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="low-label">
+                                                <rect key="frame" x="0.0" y="594.5" width="374" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" tag="4" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Humidity: --%" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="humidity-label">
+                                                <rect key="frame" x="0.0" y="639" width="374" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" tag="5" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Wind: -- m/s" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wind-label">
+                                                <rect key="frame" x="0.0" y="683.5" width="374" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spacer-bottom">
+                                                <rect key="frame" x="0.0" y="728" width="374" height="15"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="15" id="spacer-bottom-height"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="content-stack" secondAttribute="bottom" id="stack-bottom"/>
+                                    <constraint firstItem="content-stack" firstAttribute="leading" secondItem="detail-scrollview" secondAttribute="leading" constant="20" id="stack-leading"/>
+                                    <constraint firstItem="content-stack" firstAttribute="top" secondItem="detail-scrollview" secondAttribute="top" id="stack-top"/>
+                                    <constraint firstAttribute="trailing" secondItem="content-stack" secondAttribute="trailing" constant="20" id="stack-trailing"/>
+                                    <constraint firstItem="content-stack" firstAttribute="width" secondItem="detail-scrollview" secondAttribute="width" constant="-40" id="stack-width"/>
+                                </constraints>
+                            </scrollView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="detail-loading">
+                                <rect key="frame" x="188.5" y="405.5" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="detail-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="detail-loading" firstAttribute="centerX" secondItem="detail-view" secondAttribute="centerX" id="detail-loading-centerx"/>
+                            <constraint firstItem="detail-loading" firstAttribute="centerY" secondItem="detail-view" secondAttribute="centerY" id="detail-loading-centery"/>
+                            <constraint firstItem="detail-scrollview" firstAttribute="bottom" secondItem="detail-view" secondAttribute="bottom" id="scroll-bottom"/>
+                            <constraint firstItem="detail-scrollview" firstAttribute="leading" secondItem="detail-view" secondAttribute="leading" id="scroll-leading"/>
+                            <constraint firstItem="detail-scrollview" firstAttribute="top" secondItem="detail-view" secondAttribute="top" id="scroll-top"/>
+                            <constraint firstItem="detail-scrollview" firstAttribute="trailing" secondItem="detail-view" secondAttribute="trailing" id="scroll-trailing"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="cityNameLabel" destination="detail-city-label" id="outlet-detail-city"/>
+                        <outlet property="descriptionLabel" destination="detail-desc-label" id="outlet-detail-desc"/>
+                        <outlet property="feelsLikeLabel" destination="feels-like-label" id="outlet-feels-like"/>
+                        <outlet property="highTempLabel" destination="high-label" id="outlet-high"/>
+                        <outlet property="humidityLabel" destination="humidity-label" id="outlet-humidity"/>
+                        <outlet property="loadingIndicator" destination="detail-loading" id="outlet-detail-loading"/>
+                        <outlet property="lowTempLabel" destination="low-label" id="outlet-low"/>
+                        <outlet property="temperatureLabel" destination="detail-temp-label" id="outlet-detail-temp"/>
+                        <outlet property="weatherIconView" destination="detail-weather-icon" id="outlet-detail-icon"/>
+                        <outlet property="windLabel" destination="wind-label" id="outlet-wind"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detail-first-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3629" y="508"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="detail-nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="detail-nav-controller" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="detail-nav-bar">
+                        <rect key="frame" x="0.0" y="20" width="414" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="detail-vc" kind="relationship" relationship="rootViewController" id="detail-root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detail-nav-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2719" y="508"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="cloud.sun.fill" catalog="system" width="128" height="101"/>
+        <image name="heart.fill" catalog="system" width="128" height="107"/>
+        <image name="location.fill" catalog="system" width="128" height="119"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="separatorColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.12" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.53333333333333333" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
